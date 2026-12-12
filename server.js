@@ -79,9 +79,10 @@ app.use((req, res, next) => {
     if (req.method === 'GET' && MONITORED_PAGES.includes(req.path.toLowerCase())) {
         const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.ip || 'N/A';
         const ua = req.headers['user-agent'] || 'N/A';
+        const ref = req.headers['referer'] || req.headers['referrer'] || 'diretto';
         const page = req.path === '/' || req.path === '/index.html' ? '📦 Magazzino Ricambi' : '🔧 Schede Lavoro';
         const ts = new Date().toLocaleString('it-IT', { timeZone: 'Europe/Rome' });
-        const msg = `🔔 <b>Accesso Demo Marina</b>\n📍 IP: <code>${ip}</code>\n📄 Pagina: ${page}\n🕐 ${ts}\n📱 ${ua.substring(0, 100)}`;
+        const msg = `🔔 <b>Accesso Demo Marina</b>\n📍 IP: <code>${ip}</code>\n📄 Pagina: ${page}\n🕐 ${ts}\n🔗 ${ref}\n📱 ${ua.substring(0, 100)}`;
         sendTelegramNotify(msg);
     }
     next();
